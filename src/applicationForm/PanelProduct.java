@@ -162,7 +162,13 @@ public class PanelProduct extends javax.swing.JPanel {
     }
 
     private java.math.BigDecimal moneyValue(javax.swing.JTextField field) {
-        return new java.math.BigDecimal(field.getText().replace(",", "").trim());
+        String value = field.getText().replaceAll("[,\\s\\u00A0]", "");
+        return new java.math.BigDecimal(value);
+    }
+
+    private int integerValue(javax.swing.JTextField field) {
+        String value = field.getText().replaceAll("[,\\s\\u00A0]", "");
+        return Integer.parseInt(value);
     }
 
     private String formatMoney(String value) {
@@ -592,7 +598,7 @@ public class PanelProduct extends javax.swing.JPanel {
         } + " WHERE barcode=?")) {
             String text = String.valueOf(value).trim();
             if (column == 3 || column == 4) {
-                statement.setInt(1, Integer.parseInt(text));
+                statement.setInt(1, Integer.parseInt(text.replace(",", "")));
             } else if (column == 5 || column == 6) {
                 statement.setBigDecimal(1, new java.math.BigDecimal(text.replace(",", "")));
             } else if (column == 7) {
@@ -645,7 +651,7 @@ public class PanelProduct extends javax.swing.JPanel {
     }//GEN-LAST:event_jTable1MouseClicked
 
     private void selectComboValue(javax.swing.JComboBox<String> combo, Object value) {
-        String wanted = value == null ? " : value.toString().trim();
+        String wanted = value == null ? "" : value.toString().trim();
         for (int i = 0; i < combo.getItemCount(); i++) {
             String item = combo.getItemAt(i);
             if (item != null && item.trim().equalsIgnoreCase(wanted)) {
@@ -704,8 +710,8 @@ public class PanelProduct extends javax.swing.JPanel {
         try (PreparedStatement statement = conn.prepareStatement(sql)) {
             statement.setString(1, txtProduct_name.getText().trim());
             statement.setString(2, txtUnit.getText().trim());
-            statement.setInt(3, Integer.parseInt(txtQuantity.getText().trim()));
-            statement.setInt(4, Integer.parseInt(txtQuantity_min.getText().trim()));
+            statement.setInt(3, integerValue(txtQuantity));
+            statement.setInt(4, integerValue(txtQuantity_min));
             statement.setBigDecimal(5, moneyValue(txtCost_price));
             statement.setBigDecimal(6, moneyValue(txtRetail_price));
             statement.setString(7, brand.getId(String.valueOf(txtBrand.getSelectedItem())));
@@ -727,7 +733,7 @@ public class PanelProduct extends javax.swing.JPanel {
             return false;
         }
         try {
-            if (Integer.parseInt(txtQuantity.getText().trim()) < 0 || Integer.parseInt(txtQuantity_min.getText().trim()) < 0) throw new NumberFormatException();
+            if (integerValue(txtQuantity) < 0 || integerValue(txtQuantity_min) < 0) throw new NumberFormatException();
             if (moneyValue(txtCost_price).signum() < 0 || moneyValue(txtRetail_price).signum() < 0) throw new NumberFormatException();
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "Quantity and prices must be valid non-negative numbers.", "Validation", JOptionPane.WARNING_MESSAGE);
@@ -744,8 +750,8 @@ public class PanelProduct extends javax.swing.JPanel {
         statement.setString(1, txtBarcode.getText().trim());
         statement.setString(2, txtProduct_name.getText().trim());
         statement.setString(3, txtUnit.getText().trim());
-        statement.setInt(4, Integer.parseInt(txtQuantity.getText().trim()));
-        statement.setInt(5, Integer.parseInt(txtQuantity_min.getText().trim()));
+        statement.setInt(4, integerValue(txtQuantity));
+        statement.setInt(5, integerValue(txtQuantity_min));
         statement.setBigDecimal(6, moneyValue(txtCost_price));
         statement.setBigDecimal(7, moneyValue(txtRetail_price));
         statement.setString(8, brand.getId(String.valueOf(txtBrand.getSelectedItem())));
