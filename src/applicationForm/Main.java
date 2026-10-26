@@ -137,6 +137,7 @@ public class Main extends javax.swing.JFrame {
 
         jMenuItem4.setFont(new java.awt.Font("Lao_SomVang", 0, 14)); // NOI18N
         jMenuItem4.setText("ຈັດການຂໍ້ມູນພະນັກງານ");
+        jMenuItem4.addActionListener(this::jMenuItem4ActionPerformed);
         jMenuData.add(jMenuItem4);
 
         jMenuItem5.setFont(new java.awt.Font("Lao_SomVang", 0, 14)); // NOI18N
@@ -374,6 +375,10 @@ public class Main extends javax.swing.JFrame {
         // TODO add your handling code here:
         showPanel(new PanelProduct());
     }//GEN-LAST:event_jMenuItem3ActionPerformed
+
+    private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {
+        showPanel(new PanelEmployee());
+    }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -1,4 +1,4 @@
-package applicationForm;
+ package applicationForm;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;

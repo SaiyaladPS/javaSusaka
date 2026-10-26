@@ -364,6 +364,7 @@ public class PanelProduct extends javax.swing.JPanel {
 
         txtSearch.setFont(new java.awt.Font("Lao_SomVang", 0, 14)); // NOI18N
         txtSearch.setToolTipText("ຄົ້ນວຫາສິນຄ້າ...");
+        txtSearch.addActionListener(this::txtSearchActionPerformed);
 
         jTable1.setFont(new java.awt.Font("Lao_SomVang", 0, 12)); // NOI18N
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
@@ -378,7 +379,7 @@ public class PanelProduct extends javax.swing.JPanel {
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, true, true, true, true, true, true, true, true, true
+                false, false, false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -398,7 +399,7 @@ public class PanelProduct extends javax.swing.JPanel {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(1, 1, 1)
-                .addComponent(jScrollPane1, 0, 731, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, 0, 761, Short.MAX_VALUE))
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
@@ -692,7 +693,7 @@ public class PanelProduct extends javax.swing.JPanel {
         try (PreparedStatement statement = conn.prepareStatement(sql)) {
             bindProduct(statement);
             statement.executeUpdate();
-            JOptionPane.showMessageDialog(this, "Product added successfully.");
+            JOptionPane.showMessageDialog(this, "ບັນທືກຂໍ້ມູນສິນຄ້າສຳເລັດແລ້ວ.");
             clearForm();
             tableUpdate();
         } catch (SQLException e) {
@@ -702,7 +703,7 @@ public class PanelProduct extends javax.swing.JPanel {
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
         if (jTable1.getSelectedRow() < 0) {
-            JOptionPane.showMessageDialog(this, "Please select a product first.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "ກະລຸນາເລືອກຂໍ້ມູນໃນຕາຕະລາງກ່ອນແກ້ໄຂ້ດວ້ຍ", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
         if (!validateProductForm()) return;
@@ -719,7 +720,7 @@ public class PanelProduct extends javax.swing.JPanel {
             statement.setString(9, String.valueOf(txtStatus.getSelectedItem()));
             statement.setString(10, txtBarcode.getText().trim());
             statement.executeUpdate();
-            JOptionPane.showMessageDialog(this, "Product updated successfully.");
+            JOptionPane.showMessageDialog(this, "ແກ້ໄຂ້ຂໍ້ມູນສຳເລັດ");
             clearForm();
             tableUpdate();
         } catch (SQLException | NumberFormatException e) {
@@ -875,6 +876,10 @@ public class PanelProduct extends javax.swing.JPanel {
     private void txtCategoryKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCategoryKeyPressed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtCategoryKeyPressed
+
+    private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtSearchActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
