@@ -324,6 +324,12 @@ public class PanelEmployee extends JPanel {
         });
         add(search, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 280, 260, 26));
 
+        employeeScrollPane.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                employeeScrollPaneMouseClicked(evt);
+            }
+        });
+
         table.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -376,6 +382,10 @@ public class PanelEmployee extends JPanel {
     private void firstNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_firstNameActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_firstNameActionPerformed
+
+    private void employeeScrollPaneMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_employeeScrollPaneMouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_employeeScrollPaneMouseClicked
 
     private void addField(JLabel label, Component input, int x, int y, int width, int labelWidth) {
         addAt(employeeFormPanel, label, x, y, labelWidth, 24);

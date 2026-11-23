@@ -137,7 +137,6 @@ public class Main extends javax.swing.JFrame {
 
         jMenuItem4.setFont(new java.awt.Font("Lao_SomVang", 0, 14)); // NOI18N
         jMenuItem4.setText("ຈັດການຂໍ້ມູນພະນັກງານ");
-        jMenuItem4.addActionListener(this::jMenuItem4ActionPerformed);
         jMenuData.add(jMenuItem4);
 
         jMenuItem5.setFont(new java.awt.Font("Lao_SomVang", 0, 14)); // NOI18N
@@ -181,6 +180,11 @@ public class Main extends javax.swing.JFrame {
         jMenu5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jMenu5.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         jMenu5.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        jMenu5.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jMenu5MouseClicked(evt);
+            }
+        });
         jMenuBar1.add(jMenu5);
 
         jMenu6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/search_Property.png"))); // NOI18N
@@ -375,6 +379,11 @@ public class Main extends javax.swing.JFrame {
         // TODO add your handling code here:
         showPanel(new PanelProduct());
     }//GEN-LAST:event_jMenuItem3ActionPerformed
+
+    private void jMenu5MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenu5MouseClicked
+        // TODO add your handling code here:
+        showPanel(new PanelSaleProduct(emp_id));
+    }//GEN-LAST:event_jMenu5MouseClicked
 
     private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {
         showPanel(new PanelEmployee());
